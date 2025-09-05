@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cửa Hàng Bánh Ngọt Rintaro</title>
+    <style>
+        :root {
+            --primary-color: #f0a500;
+            --secondary-color: #d35400;
+            --text-color: #b34700;
+            --price-color: #e67e22;
+            --bg-color-light: #fff8f0;
+            --bg-color-promo: #f9d949;
+            --link-hover-color: #222;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color-light);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://png.pngtree.com/thumb_back/fh260/background/20241217/pngtree-a-welcoming-bakery-with-well-stocked-shelves-of-baked-goods-and-image_16798109.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.2;
+            filter: grayscale(100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 0;
+            gap: 30px;
+            font-weight: bold;
+            background-color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--link-hover-color);
+        }
+        
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #f9f9f9;
+            min-width: 200px;
+            box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            border-radius: 4px;
+        }
+
+        .dropdown-menu a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        
+        .phone-display {
+            padding: 12px 16px;
+            color: var(--text-color);
+            font-weight: bold;
+            text-align: center;
+            transition: text-shadow 0.3s ease;
+        }
+        
+        .dropdown:hover .phone-display {
+            text-shadow: 0 0 5px var(--text-color);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 20px 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        header img {
+            height: 60px;
+        }
+
+        header div {
+            text-align: center;
+        }
+        
+        header h1 {
+            color: var(--secondary-color);
+            font-size: 2.5em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            margin: 0;
+        }
+
+        /* --- New CSS for Introduction and Search Bar --- */
+        .intro-bar {
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 15px;
+            margin: 0 auto;
+            border-bottom: 2px solid #ccc;
+        }
+
+        .intro-bar a {
+            color: #555;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 0 15px;
+        }
+        
+        .intro-bar a:hover {
+            text-decoration: underline;
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .search-container input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 300px;
+            font-size: 14px;
+        }
+        
+        .search-container button {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-left: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            color: white;
+            font-size: 16px;
+        }
+        
+        .search-container button:hover {
+            background-color: var(--secondary-color);
+        }
+        /* ----------------------------------------------- */
+
+        .promotions {
+            background-color: var(--bg-color-promo);
+            color: var(--text-color);
+            text-align: center;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 800px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .promotions h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 20px;
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box; 
+        }
+        
+        .login-form button {
+            width: 100%;
+            background-color: var(--primary-color);
+            border: none;
+            padding: 10px;
+            color: white;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .login-form button:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .login-form .forgot {
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .login-form .forgot a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .product-list {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 40px 20px;
+        }
+
+        .product {
+            background-color: #fff;
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            width: 250px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(208, 128, 30, 0.3);
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .product:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 10px rgba(208, 128, 30, 0.4);
+        }
+        
+        .product.hidden {
+            display: none;
+        }
+
+
+        .product img {
+            max-width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .product h3 {
+            margin: 0 0 10px;
+            color: var(--text-color);
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--price-color);
+            margin-bottom: 15px;
+        }
+
+        .buy-button, .cart-button, .quick-view-button {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 10px 15px;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+            margin: 5px;
+        }
+        
+        .buy-button:hover, .cart-button:hover, .quick-view-button:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        
+        /* Cập nhật style modal cho giỏ hàng */
+        #cart-modal {
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #cart-modal .modal-content {
+            background-color: #fff8f0;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: relative;
+            text-align: center;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 90%; 
+            max-width: 600px;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .close-button {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            cursor: pointer;
+        }
+        
+        .close-button:hover, .close-button:focus {
+            color: #000;
+            text-decoration: none;
+        }
+        
+        .modal-content img {
+            max-width: 80%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .quantity-control {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .quantity-control button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            margin: 0 5px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .quantity-control button:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .quantity-control input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 8px;
+            -moz-appearance: textfield;
+        }
+
+        .quantity-control input::-webkit-outer-spin-button,
+        .quantity-control input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        /* Kiểu dáng cho các món hàng trong giỏ */
+        #cart-items {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #f0a500;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #fefefe;
+        }
+
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .cart-item-info h4 {
+            margin: 0;
+            font-size: 16px;
+            color: #b34700;
+        }
+
+        .cart-item-info p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            color: #e67e22;
+        }
+
+        .cart-item .remove-button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .cart-item .remove-button:hover {
+            background-color: #c0392b;
+        }
+
+        .cart-total-container {
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+            color: #d35400;
+        }
+
+        #checkout-button {
+            margin-top: 20px;
+            width: 100%;
+            font-size: 18px;
+        }
+
+
+        footer {
+            text-align: center;
+            margin: 40px 10px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        @media (max-width: 600px) {
+            .product {
+                width: 90%;
+            }
+            nav {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            .modal-content {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#">Trang chủ</a>
+        <a href="#">Giới thiệu</a>
+        <div class="dropdown">
+            <a href="#products">Sản phẩm ▾</a>
+            <div class="dropdown-menu">
+                <a href="#cupcakes">Cupcakes</a>
+                <a href="#slices">Lát bánh kem</a>
+            </div>
+        </div>
+        <a href="#gio-hang">Giỏ hàng</a>
+        <div class="dropdown">
+            <a href="#">Liên hệ ▾</a>
+            <div class="dropdown-menu">
+                <a href="tel:0947282942">0947282942</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="search-container">
+        <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm..." />
+        <button id="searchButton" type="submit">&#x1F50D;</button>
+    </section>
+
+    <header>
+        <img src="https://dynamic.design.com/preview/logodraft/1d8b951b-0ef2-4065-8c1c-b57f2bfa5bfa/image/large.png" alt="Logo Rintaro" />
+        <div>
+            <h1>Cửa Hàng Bánh Ngọt Rintaro</h1>
+            <p>Chào mừng bạn đến với cửa hàng bánh của chúng mình! ✨</p>
+            <p>Dành tặng món quà ý nghĩa gửi đến những người thân yêu ✨</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="promotions">
+            <h2>🎉 Ưu đãi đặc biệt: Giảm giá 15% cho mọi đơn hàng trên 100,000₫! 🎉</h2>
+            <p>Áp dụng cho tất cả các loại bánh. Nhanh tay kẻo lỡ!</p>
+        </section>
+
+        <form class="login-form">
+            <h2>Đăng nhập</h2>
+            <input type="text" placeholder="Tài khoản" />
+            <input type="password" placeholder="Mật khẩu" />
+            <div class="forgot">
+                <a href="#">Quên mật khẩu?</a>
+            </div>
+            <button type="submit">Đăng nhập</button>
+        </form>
+
+        <section id="products" class="product-list">
+            <div class="product" data-name="Bánh cupcake socola" data-price="18000" data-image="https://shop.annam-gourmet.com/pub/media/catalog/product/cache/ee0af4cad0f3673c5271df64bd520339/i/t/item_F142355_7cc3.jpg">
+                <img src="https://shop.annam-gourmet.com/pub/media/catalog/product/cache/ee0af4cad0f3673c5271df64bd520339/i/t/item_F142355_7cc3.jpg" alt="Bánh cupcake socola" loading="lazy" />
+                <h3>Bánh cupcake socola</h3>
+                <p class="price">18,000₫</p>
+                <button class="buy-button">Mua ngay</button>
+                <button class="cart-button">Thêm vào giỏ hàng</button>
+                <button class="quick-view-button">Xem nhanh</button>
+            </div>
+            <div class="product" data-name="Bánh cupcake dâu" data-price="18000" data-image="https://png.pngtree.com/png-clipart/20240302/original/pngtree-delicious-strawberry-cupcake-to-give-as-a-valentine-s-day-gift-png-image_14471900.png">
+                <img src="https://png.pngtree.com/png-clipart/20240302/original/pngtree-delicious-strawberry-cupcake-to-give-as-a-valentine-s-day-gift-png-image_14471900.png" alt="Bánh cupcake dâu" loading="lazy" />
+                <h3>Bánh cupcake dâu</h3>
+                <p class="price">18,000₫</p>
+                <button class="buy-button">Mua ngay</button>
+                <button class="cart-button">Thêm vào giỏ hàng</button>
+                <button class="quick-view-button">Xem nhanh</button>
+            </div>
+            <div class="product" data-name="Bánh cupcake oreo" data-price="18000" data-image="https://www.cta.ae/cdn/shop/products/oreo-cupcakes_400x.jpg?v=1666335874">
+                <img src="https://www.cta.ae/cdn/shop/products/oreo-cupcakes_400x.jpg?v=1666335874" alt="Bánh cupcake oreo" loading="lazy" />
+                <h3>Bánh cupcake oreo</h3>
+                <p class="price">18,000₫</p>
+                <button class="buy-button">Mua ngay</button>
+                <button class="cart-button">Thêm vào giỏ hàng</button>
+                <button class="quick-view-button">Xem nhanh</button>
+            </div>
+            <div class="product" data-name="Bánh cupcake việt quất" data-price="18000" data-image="https://png.pngtree.com/png-clipart/20250428/original/pngtree-delicious-cupcake-topped-with-fresh-blueberries-and-cream-png-image_20874057.png">
+                <img src="https://png.pngtree.com/png-clipart/20250428/original/pngtree-delicious-cupcake-topped-with-fresh-blueberries-and-cream-png-image_20874057.png" alt="Bánh cupcake việt quất" loading="lazy" />
+                <h3>Bánh cupcake việt quất</h3>
+                <p class="price">18,000₫</p>
+                <button class="buy-button">Mua ngay</button>
+                <button class="cart-button">Thêm vào giỏ hàng</button>
+                <button class="quick-view-button">Xem nhanh</button>
+            </div>
+            <div class="product" data-name="Bánh cupcake vani" data-price="18000" data-image="https://png.pngtree.com/png-clipart/20250515/original/pngtree-a-delicious-vanilla-cupcake-topped-with-creamy-white-frosting-and-colorful-png-image_20980027.png">
+                <img src="https://png.pngtree.com/png-clipart/20250515/original/pngtree-a-delicious-vanilla-cupcake-topped-with-creamy-white-frosting-and-colorful-png-image_20980027.png" alt="Bánh cupcake vani" loading="lazy" />
+                <h3>Bánh cupcake vani</h3>
+                <p class="price">18,000₫</p>
+                <button class="buy-button">Mua ngay</button>
+                <button class="cart-button">Thêm vào giỏ hàng</button>
+                <button class="quick-view-button">Xem nhanh</button>
+            </div>
+            <div class="product" data-name="Lát bánh kem matcha" data-price="30000" data-image="https://png.pngtree.com/png-vector/20250714/ourmid/pngtree-matcha-slice-cake-png-image_16766934.webp">
+                <img src="https://png.pngtree.com/png-vector/20250714/ourmid/pngtree-matcha-slice-cake-png-image_16766934.webp" alt="Lát bánh kem matcha" loading="lazy" />
+                <h3>Lát bánh kem matcha</h3>
+                <p class="price">30,000₫</p>
+                <button class="buy-button">Mua ngay</button>
+                <button class="cart-button">Thêm vào giỏ hàng</button>
+                <button class="quick-view-button">Xem nhanh</button>
+            </div>
+            <div class="product" data-name="Lát bánh kem dâu" data-price="30000" data-image="https://png.pngtree.com/png-vector/20240720/ourmid/pngtree-a-slice-of-strawberry-cake-is-on-plate-with-white-background-png-image_13161390.png">
+                <img src="https://png.pngtree.com/png-vector/20240720/ourmid/pngtree-a-slice-of-strawberry-cake-is-on-plate-with-white-background-png-image_13161390.png" alt="Lát bánh kem dâu" loading="lazy" />
+                <h3>Lát bánh kem dâu</h3>
+                <p class="price">30,000₫</p>
+                <button class="buy-button">Mua ngay</button>
+                <button class="cart-button">Thêm vào giỏ hàng</button>
+                <button class="quick-view-button">Xem nhanh</button>
+            </div>
+            <div class="product" data-name="Lát bánh kem việt quất" data-price="30000" data-image="https://png.pngtree.com/png-clipart/20240927/original/pngtree-decadent-blueberry-cake-moist-with-lemon-glaze-isolated-transparent-background-png-image_16098898.png">
+                <img src="https://png.pngtree.com/png-clipart/20240927/original/pngtree-decadent-blueberry-cake-moist-with-lemon-glaze-isolated-transparent-background-png-image_16098898.png" alt="Lát bánh kem việt quất" loading="lazy" />
+                <h3>Lát bánh kem việt quất</h3>
+                <p class="price">30,000₫</p>
+                <button class="buy-button">Mua ngay</button>
+                <button class="cart-button">Thêm vào giỏ hàng</button>
+                <button class="quick-view-button">Xem nhanh</button>
+            </div>
+            <div class="product" data-name="Lát bánh kem socola" data-price="30000" data-image="https://png.pngtree.com/png-clipart/20250521/original/pngtree-realistic-3d-chocolate-cake-slice-with-cream-topping-and-cherry-elegant-png-image_21049808.png">
+                <img src="https://png.pngtree.com/png-clipart/20250521/original/pngtree-realistic-3d-chocolate-cake-slice-with-cream-topping-and-cherry-elegant-png-image_21049808.png" alt="Lát bánh kem socola" loading="lazy" />
+                <h3>Lát bánh kem socola</h3>
+                <p class="price">30,000₫</p>
+                <button class="buy-button">Mua ngay</button>
+                <button class="cart-button">Thêm vào giỏ hàng</button>
+                <button class="quick-view-button">Xem nhanh</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="quick-view-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <img id="modal-image" src="" alt="Product image" />
+            <h3 id="modal-title"></h3>
+            <p id="modal-price"></p>
+            <div class="quantity-control">
+                <button id="decrease-quantity">-</button>
+                <input type="number" id="product-quantity" value="1" min="1" />
+                <button id="increase-quantity">+</button>
+            </div>
+            <div class="modal-actions">
+                <button class="buy-button">Mua ngay</button>
+                <button class="cart-button">Thêm vào giỏ hàng</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="cart-close-button">&times;</span>
+            <h2>Giỏ Hàng Của Bạn</h2>
+            <div id="cart-items">
+                </div>
+            <div class="cart-total-container">
+                <h3>Tổng cộng: <span id="cart-total-price">0₫</span></h3>
+            </div>
+            <button id="checkout-button" class="buy-button">Thanh toán</button>
+        </div>
+    </div>
+
+
+    <footer>
+        &copy; 2025 Cửa Hàng Bánh Ngọt Rintaro. Mọi quyền được bảo lưu.
+        <br />Được cấp chứng nhận an toàn thực phẩm từ Bộ Công Thương và Bộ Y tế.
+    </footer>
+
+    <script>
+        const modal = document.getElementById("quick-view-modal");
+        const closeButton = document.getElementsByClassName("close-button")[0];
+        const productQuantityInput = document.getElementById("product-quantity");
+        const decreaseQuantityButton = document.getElementById("decrease-quantity");
+        const increaseQuantityButton = document.getElementById("increase-quantity");
+        
+        // New JavaScript for search functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const products = document.querySelectorAll('.product');
+
+        searchButton.addEventListener('click', filterProducts);
+        searchInput.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                filterProducts();
+            }
+        });
+
+        function filterProducts() {
+            const searchTerm = searchInput.value.toLowerCase();
+            products.forEach(product => {
+                const productName = product.getAttribute('data-name').toLowerCase();
+                if (productName.includes(searchTerm)) {
+                    product.classList.remove('hidden');
+                } else {
+                    product.classList.add('hidden');
+                }
+            });
+        }
+        
+        // --- CÁC ĐOẠN MÃ MỚI CHO GIỎ HÀNG ---
+        let cart = []; // Mảng để lưu trữ các sản phẩm trong giỏ hàng
+        const cartModal = document.getElementById("cart-modal");
+        const cartItemsContainer = document.getElementById("cart-items");
+        const cartTotalPriceSpan = document.getElementById("cart-total-price");
+        const cartNavButton = document.querySelector('a[href="#gio-hang"]');
+        const cartCloseButton = document.getElementById("cart-close-button");
+
+        // Thêm sự kiện cho nút "Thêm vào giỏ hàng" từ danh sách sản phẩm
+        document.querySelectorAll('.cart-button').forEach(button => {
+            button.addEventListener('click', function(event) {
+                const productDiv = this.closest('.product');
+                const productName = productDiv.getAttribute('data-name');
+                const productPrice = parseInt(productDiv.getAttribute('data-price'));
+                const productImage = productDiv.getAttribute('data-image');
+                const quantity = 1; // Mặc định là 1 khi thêm từ danh sách sản phẩm
+
+                addToCart(productName, productPrice, productImage, quantity);
+                event.stopPropagation();
+            });
+        });
+
+        // Thêm sự kiện cho nút "Thêm vào giỏ hàng" trong modal Xem nhanh
+        document.querySelector('#quick-view-modal .cart-button').addEventListener('click', function() {
+            const productName = document.getElementById("modal-title").innerText;
+            const productPriceText = document.getElementById("modal-price").innerText;
+            const productPrice = parseInt(productPriceText.replace('Giá: ', '').replace('₫', '').replace(/\./g, ''));
+            const productImage = document.getElementById("modal-image").src;
+            const quantity = parseInt(productQuantityInput.value);
+
+            addToCart(productName, productPrice, productImage, quantity);
+            modal.style.display = "none";
+        });
+
+        // Hàm thêm sản phẩm vào giỏ hàng
+        function addToCart(name, price, image, quantity) {
+            const existingItem = cart.find(item => item.name === name);
+
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({ name, price, image, quantity });
+            }
+
+            alert(`Đã thêm ${quantity} x ${name} vào giỏ hàng!`);
+            updateCartDisplay();
+        }
+
+        // Cập nhật giao diện giỏ hàng
+        function updateCartDisplay() {
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="color: #888;">Giỏ hàng của bạn đang trống.</p>';
+                cartNavButton.innerHTML = 'Giỏ hàng';
+            } else {
+                cart.forEach((item, index) => {
+                    const cartItemDiv = document.createElement('div');
+                    cartItemDiv.classList.add('cart-item');
+                    cartItemDiv.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" />
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>Giá: ${new Intl.NumberFormat('vi-VN').format(item.price)}₫ x ${item.quantity}</p>
+                            <p>Tổng: ${new Intl.NumberFormat('vi-VN').format(item.price * item.quantity)}₫</p>
+                        </div>
+                        <button class="remove-button" data-index="${index}">Xóa</button>
+                    `;
+                    cartItemsContainer.appendChild(cartItemDiv);
+                    total += item.price * item.quantity;
+                });
+
+                // Cập nhật số lượng sản phẩm trên thanh điều hướng
+                cartNavButton.innerHTML = `Giỏ hàng (${cart.length})`;
+            }
+
+            cartTotalPriceSpan.innerText = `${new Intl.NumberFormat('vi-VN').format(total)}₫`;
+        }
+
+        // Xóa sản phẩm khỏi giỏ hàng
+        cartItemsContainer.addEventListener('click', function(event) {
+            if (event.target.classList.contains('remove-button')) {
+                const index = event.target.getAttribute('data-index');
+                cart.splice(index, 1);
+                updateCartDisplay();
+            }
+        });
+
+        // Mở modal giỏ hàng khi nhấp vào "Giỏ hàng" trên thanh điều hướng
+        document.querySelector('a[href="#gio-hang"]').addEventListener('click', function(event) {
+            event.preventDefault();
+            cartModal.style.display = "flex";
+            updateCartDisplay();
+        });
+
+        // Đóng modal giỏ hàng
+        cartCloseButton.addEventListener('click', function() {
+            cartModal.style.display = "none";
+        });
+
+        window.onclick = function(event) {
+            if (event.target === cartModal) {
+                cartModal.style.display = "none";
+            }
+        };
+
+        // --- JavaScript cho quick view modal (không đổi)
+        document.querySelectorAll('.quick-view-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const productDiv = this.closest('.product');
+                showModal(productDiv);
+            });
+        });
+
+        function showModal(product) {
+            const name = product.getAttribute("data-name");
+            const price = product.getAttribute("data-price");
+            const image = product.getAttribute("data-image");
+
+            document.getElementById("modal-title").innerText = name;
+            const formattedPrice = new Intl.NumberFormat('vi-VN').format(price) + '₫';
+            document.getElementById("modal-price").innerText = "Giá: " + formattedPrice;
+            document.getElementById("modal-image").src = image;
+            productQuantityInput.value = 1;
+            modal.style.display = "block";
+        }
+
+        closeButton.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        decreaseQuantityButton.addEventListener('click', function() {
+            let currentValue = parseInt(productQuantityInput.value);
+            if (currentValue > 1) {
+                productQuantityInput.value = currentValue - 1;
+            }
+        });
+
+        increaseQuantityButton.addEventListener('click', function() {
+            let currentValue = parseInt(productQuantityInput.value);
+            productQuantityInput.value = currentValue + 1;
+        });
+        
+        productQuantityInput.addEventListener('change', function() {
+            let currentValue = parseInt(this.value);
+            if (isNaN(currentValue) || currentValue < 1) {
+                this.value = 1;
+            }
+        });
+    </script>
+</body>
+</html>
